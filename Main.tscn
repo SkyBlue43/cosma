@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://dqtfk7j5nj1lj"]
+
+[ext_resource type="Script" uid="uid://0wa5f6q3dwly" path="res://Player.cs" id="1_glv2v"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8s6kw"]
+size = Vector2(21, 20)
+
+[sub_resource type="Gradient" id="Gradient_rxg2q"]
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_rxg2q"]
+gradient = SubResource("Gradient_rxg2q")
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_rxg2q"]
+distance = -80.0
+
+[node name="Node2D" type="Node2D" unique_id=1728200229]
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=141912545]
+script = ExtResource("1_glv2v")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=374461941]
+position = Vector2(0.5, -15.75)
+shape = SubResource("RectangleShape2D_8s6kw")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=1761814857]
+position = Vector2(0.7500076, -15.375004)
+scale = Vector2(0.0839844, 21.249994)
+texture = SubResource("GradientTexture1D_rxg2q")
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=387865797]
+position = Vector2(37, -17)
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=1138884481]
+position = Vector2(2, -78)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=1728250232]
+shape = SubResource("WorldBoundaryShape2D_rxg2q")
+
+[node name="Polygon2D" type="Polygon2D" parent="Ground" unique_id=848462793]
+position = Vector2(-6, 2)
+polygon = PackedVector2Array(-89, 78, -89, 151, 244, 150, 241, 78)
